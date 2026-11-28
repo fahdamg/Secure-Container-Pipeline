@@ -1,5 +1,10 @@
 # Secure Container Pipeline
 
+![GitHub Actions](https://github.com/fahdamg/Secure-Container-Pipeline/actions/workflows/security-scan.yml/badge.svg)
+![Docker](https://img.shields.io/badge/Docker-Containerised-blue?logo=docker)
+![Alpine Linux](https://img.shields.io/badge/Alpine-Linux-0D597F?logo=alpinelinux)
+![Trivy](https://img.shields.io/badge/Security-Trivy-1904DA?logo=aquasecurity)
+![Python](https://img.shields.io/badge/Python-3.12-blue?logo=python)
 A hands-on DevSecOps project demonstrating container security hardening, automated vulnerability scanning and CI/CD security enforcement using Docker, Alpine Linux, Trivy and GitHub Actions.
 
 ## Project Overview
