@@ -94,6 +94,19 @@ A scan that identifies vulnerabilities at the configured severities fails the bu
 ### 6. Security reporting
 
 Trivy produces SARIF reports which are uploaded to GitHub Code Scanning. Reports are also retained as GitHub Actions workflow artifacts.
+### Container Security Architecture
+
+```mermaid
+flowchart TD
+    A["Python 3.12 Alpine Base Image"] --> B["Update Alpine Packages"]
+    B --> C["Copy Python Application"]
+    C --> D["Remove pip and setuptools"]
+    D --> E["Create Non-root User: appuser"]
+    E --> F["Run Application Without Root Privileges"]
+    F --> G["Expose Port 5000"]
+    G --> H["Python HTTP Server"]
+    H --> I["Health Endpoint: /health"]
+```
 
 ## Application
 
