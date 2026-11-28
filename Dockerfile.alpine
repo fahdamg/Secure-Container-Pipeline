@@ -5,6 +5,9 @@ WORKDIR /app
 
 COPY app/ .
 
+# Remove unnecessary Python packaging tools
+RUN python -m pip uninstall -y pip setuptools
+
 # Create a non-root application user
 RUN adduser -D -H appuser
 
