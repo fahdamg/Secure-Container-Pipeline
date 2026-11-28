@@ -12,34 +12,22 @@ The pipeline builds a hardened Docker image, scans it for HIGH and CRITICAL vuln
 
 ## Architecture
 
-```text
-Developer
-    |
-    v
-GitHub Repository
-    |
-    v
-GitHub Actions
-    |
-    v
-Docker Image Build
-(Dockerfile.alpine)
-    |
-    v
-Trivy Vulnerability Scan
-    |
-    v
-HIGH / CRITICAL Security Gate
-    |
-    +---- Failure: Pipeline blocked
-    |
-    +---- Success: Pipeline passes
-                  |
-                  v
-          SARIF Security Report
-                  |
-                  v
-          GitHub Code Scanning
+
+```mermaid
+flowchart TD
+    A["Developer"] -->|"Git push"| B["GitHub Repository"]
+    B --> C["GitHub Actions"]
+    C --> D["Build Docker Image"]
+    D --> E["Alpine Linux Container"]
+    E --> F["Trivy Vulnerability Scan"]
+    F --> G{"HIGH / CRITICAL findings?"}
+    G -->|"Yes"| H["Fail Security Gate"]
+    G -->|"No"| I["Pass Security Gate"]
+    I --> J["Generate SARIF Report"]
+    J --> K["GitHub Code Scanning"]
+    K --> L["Successful Pipeline"]
+    H --> M["Remediate Vulnerabilities"]
+    M --> B
 ```
 
 ## Technologies Used
